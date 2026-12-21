@@ -107,8 +107,11 @@ def extract(q, corpus, args):
 def classify(q, args):
     """Predict the question type from the question text alone."""
     system = ("Classify a question about a stored fact that may have been updated.\n"
-              "current: it asks for the value that holds now, after all updates.\n"
-              "previous: it asks for the value that held before the latest update.\n"
+              "current: it asks for the fact itself, or for the new value after an update. This is the default.\n"
+              "previous: it explicitly asks for the older value that a later update replaced.\n"
+              "Past tense alone does not mean previous. \"Where was Tom Reed born?\" is current. "
+              "\"After the update, what was Tom Reed's address changed to?\" is current. "
+              "\"What was Tom Reed's address before the change?\" is previous.\n"
               "Reply with one word: current or previous.")
     return "previous" if "previous" in chat(args.model, system, q["question"]).lower() else "current"
 
