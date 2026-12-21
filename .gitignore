@@ -20,3 +20,6 @@ results_dryrun.json
 .DS_Store
 .idea/
 .vscode/
+
+# Downloaded benchmark
+data/

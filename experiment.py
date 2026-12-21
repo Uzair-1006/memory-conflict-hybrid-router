@@ -141,18 +141,33 @@ def build_store(corpus, args):
     return store
 
 
+STOPWORDS = {"the", "a", "an", "of", "is", "was", "are", "in", "by", "with", "for", "to", "do", "does", "did"}
+
+
+def stem(word):
+    """Match "developer" with "developed" and "citizenship" with "citizen"."""
+    for suffix in ("ship", "ing", "ed", "er", "es", "e", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            return word[:-len(suffix)]
+    return word
+
+
 def key(subject, relation):
     """Bag of content words. Small models get the words right but split them inconsistently:
     ("France", "capital city") and ("capital city of France", "is") must give the same key."""
-    return frozenset(norm(f"{subject} {relation}").split()) - {"the", "a", "an", "of", "is", "was"}
+    return frozenset(stem(w) for w in norm(f"{subject} {relation}").split() if w not in STOPWORDS)
 
 
 def closest(store, similarity):
-    """Values newest first for the best-matching stored key, or [] if nothing is close."""
+    """Values newest first for the best-matching stored key, or [] if nothing is close.
+
+    Keys one word apart are read as one history: "basketball" and "the sport of basketball"
+    leave the word "sport" in the key of one version and in the value of the other."""
     best = max(store, key=similarity, default=None)
     if best is None or similarity(best) < 0.6:
         return []
-    return [v for _, v in sorted(store[best], reverse=True)]
+    same = [k for k in store if (k <= best or best <= k) and len(k ^ best) <= 1 and similarity(k) >= 0.6]
+    return [v for _, v in sorted((f for k in same for f in store[k]), reverse=True)]
 
 
 def lookup_by_key(store, q):
