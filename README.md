@@ -1,6 +1,6 @@
 # Beyond Max-Serial: A Hybrid Router for Current and Historical Memory Queries in LLM Agents
 
-An experiment extending the paper **"Don't Ask the LLM to Track Freshness"** (MemoryAgentBench FactConsolidation benchmark). It tests a two-branch hybrid that handles both *current-value* and *previous-value* questions over a memory containing conflicting facts.
+An experiment extending the paper **"Don't Ask the LLM to Track Freshness"** (MemoryAgentBench FactConsolidation benchmark; [arXiv:2606.01435](https://arxiv.org/abs/2606.01435), since retitled "Reliable Post-Retrieval Assembly for Agent Memory"). It tests a two-branch hybrid that handles both *current-value* and *previous-value* questions over a memory containing conflicting facts.
 
 ## The Problem
 
