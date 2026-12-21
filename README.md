@@ -24,17 +24,48 @@ A two-branch router:
 | ID | Condition | Description |
 |---|---|---|
 | A | LLM Judgment | Baseline: the LLM reads all facts and answers |
-| B | Deterministic Max | LLM extracts candidates, Python selects the newest |
+| B | Max serial | LLM extracts candidates, Python picks the highest serial |
 | C | Virtual-Context | Isolation framing prompt, LLM answers directly |
 | D | Hybrid Router | B for current questions, C for previous questions |
+| E | Second-max serial | Same extraction as B, Python picks the second-highest serial |
+| F | Deterministic Router | B for current questions, E for previous questions |
+| G | Save-time store | Each fact is parsed once when saved; Python looks up the history and picks by serial |
+| H | G, question only | As G, but finds the fact from the question text instead of being given its subject and relation |
+
+G and H never show the LLM the whole memory. It reads one sentence at a time, and the serial number is attached by code.
+
+A and C are told that a higher serial is newer (`--no-serial-rule` removes this). D and F route with an LLM classifier that sees only the question; `D-oracle` and `F-oracle` route with the true label, as an upper bound.
 
 ## Dataset
 
-- 16 prior-conflict pairs, each a strong real-world fact (Paris) plus a counterfactual with a higher serial (Lyon)
-- 224 facts in total: 6 fictional distractors before and 6 between each pair, shuffled
-- 32 questions: each pair is asked as a `current` question and a `previous` question
+- 16 `real` pairs: a strong real-world fact (Paris) plus a newer counterfactual (Lyon)
+- 16 `fictional` pairs about invented subjects, so the model has no prior to answer from
+- 16 `heldout` pairs, written after the save-time lookup was fixed, to check it on unseen facts (`--kinds heldout`)
+- Each kind has its own 224-fact memory and 32 questions (current and previous for each pair)
+- `--phrasing varied` rewords the questions to test the classifier
 
-## Results
+## Results: qwen2.5:7b, run locally
+
+Real and fictional facts together (n=64), with A and C told the serial rule.
+
+| Condition | Standard wording | Varied wording |
+|---|---|---|
+| A: LLM Judgment | 36/64 (56%) | 37/64 (58%) |
+| C: Virtual-Context | 30/64 (47%) | 38/64 (59%) |
+| D: Hybrid Router | 30/64 (47%) | 28/64 (44%) |
+| F: Deterministic Router | 17/64 (27%) | 17/64 (27%) |
+| G: Save-time store | **61/64 (95%)** | **60/64 (94%)** |
+| H: G, question only | **61/64 (95%)** | **60/64 (94%)** |
+
+F fails because question-time extraction fails: Qwen found both versions correctly for only 7 of 32 facts among 224. G uses the same time logic with reliable extraction.
+
+The lookup in G and H was corrected after inspecting errors on these facts (G first scored 39/64 and 38/64), so the held-out results are the fairer estimate. They are in `results_qwen_heldout_*.json`: G 29/32 and 30/32, H 30/32 and 31/32.
+
+Every stored sentence follows one template ("The R of S is V"), which makes parsing and matching easier than in real conversations.
+
+## Results: original version, gpt-4o-mini
+
+> These numbers, `results.json` and `RESULTS.md` come from the original version: real items only (including the speed of light medal, since moved to the fictional set), no serial rule for A and C, and true-label routing. The updated experiment has not been fully run on this model.
 
 Model: `openai/gpt-4o-mini` via OpenRouter, `temperature=0`. Full per-question detail is in [RESULTS.md](RESULTS.md).
 
@@ -54,7 +85,7 @@ Model: `openai/gpt-4o-mini` via OpenRouter, `temperature=0`. Full per-question d
 
 ## Limitations
 
-- D routes using the ground-truth `qtype`, so its score is an upper bound. A real system needs a question-type classifier.
+- In the results above, D routes using the ground-truth `qtype`, so its score is an upper bound.
 - One model and only 16 items, so the sample is small.
 - For previous questions the gold answer equals the real-world fact, so A can score well from priors alone. A cleaner test would use fictional priors.
 - B's extraction is noisy, because the LLM sometimes returns wrong serials.
@@ -80,7 +111,7 @@ OPENROUTER_API_KEY=your_key
 # Verify the dataset
 python dataset.py
 
-# Load the key, then do a cheap 4-question dry run
+# Load the key, then do a cheap dry run (4 questions per kind)
 set -a; source .env; set +a
 python experiment.py --dry-run
 
@@ -90,16 +121,31 @@ python experiment.py
 
 | Flag | Description |
 |---|---|
-| `--dry-run` | Run 4 questions only (first 2 subjects × 2 types) |
+| `--dry-run` | Run 4 questions per kind; writes `results_dryrun.json` |
 | `--model MODEL` | Override the default model string |
-| `--conditions A,B,C,D` | Run a subset of conditions |
+| `--conditions A,B,C` | Run a subset of conditions |
+| `--kinds real,fictional,heldout` | Choose the fact sets |
+| `--phrasing varied` | Use reworded questions |
+| `--no-serial-rule` | Ablation: do not tell A and C the serial rule |
+| `--workers N` | Questions run in parallel (default 1) |
+| `--out FILE` | Output file (default `results.json`) |
+
+Answers are cached in `.llm_cache/`, so an interrupted run resumes. Delete it to force fresh calls.
+
+### Run locally for free
+
+```bash
+OLLAMA_CONTEXT_LENGTH=8192 ollama serve    # a smaller limit can cut off the facts
+export LLM_BASE_URL=http://localhost:11434/v1
+python experiment.py --model qwen2.5:7b --out results_qwen_standard.json
+```
 
 ## Project Structure
 
 ```
 optionb/
 ├── dataset.py        # corpus and question builder
-├── experiment.py     # 4-condition pipeline and evaluation
+├── experiment.py     # conditions, routers and evaluation
 ├── results.json      # raw per-question results (generated)
 ├── RESULTS.md        # formatted results report (generated)
 ├── requirements.txt

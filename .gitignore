@@ -13,6 +13,8 @@ venv/
 
 # Run artifacts (regenerate with python experiment.py)
 run.log
+results_dryrun.json
+.llm_cache/
 
 # OS / editor
 .DS_Store
