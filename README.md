@@ -1,4 +1,4 @@
-# Beyond Max-Serial: A Hybrid Router for Current and Historical Memory Queries in LLM Agents
+# Extract Once, Decide in Code: Save-Time Fact Extraction for Reliable Agent Memory with Small Local LLMs
 
 An experiment extending the paper **"Don't Ask the LLM to Track Freshness"** (MemoryAgentBench FactConsolidation benchmark; [arXiv:2606.01435](https://arxiv.org/abs/2606.01435), since retitled "Reliable Post-Retrieval Assembly for Agent Memory"). It tests a two-branch hybrid that handles both *current-value* and *previous-value* questions over a memory containing conflicting facts.
 
@@ -12,12 +12,14 @@ LLM agents with long-term memory often hold conflicting facts: an old value and 
 
 ## The Approach
 
-A two-branch router:
+The project first tested a two-branch hybrid router (condition D below). On a small local model it failed, and the cause was extraction: asked to find every version of a fact among hundreds, the model often returned one or none. The final method moves extraction to save time:
 
-| Question type | Branch | How it works |
-|---|---|---|
-| Current | Deterministic | The LLM extracts candidate `(serial, value)` pairs and Python picks `max(serial)` |
-| Previous | Virtual-context | An isolation prompt tells the model that the memory is the *only* world that exists, which suppresses prior override |
+1. When a fact is stored, the LLM splits that one sentence into subject, relation and value.
+2. Code attaches the serial number and keeps the history of every value.
+3. At question time, code finds the history whose words best match the question, and the LLM only labels the question as current or previous.
+4. Code returns the newest or the second-newest value.
+
+The model never sees the whole memory and never chooses between versions, so its prior knowledge cannot override a stored fact.
 
 ## Conditions Tested
 
@@ -90,11 +92,13 @@ Model: `openai/gpt-4o-mini` via OpenRouter, `temperature=0`. Full per-question d
 
 ## Limitations
 
-- In the results above, D routes using the ground-truth `qtype`, so its score is an upper bound.
-- One model and only 16 items, so the sample is small.
-- For previous questions the gold answer equals the real-world fact, so A can score well from priors alone. A cleaner test would use fictional priors.
-- B's extraction is noisy, because the LLM sometimes returns wrong serials.
-- The previous-value question assumes exactly two versions of each fact.
+- One model (qwen2.5:7b) so far. A claim about small models in general needs at least two or three.
+- The 6K split and the controlled development facts were used to correct the method. The 32K held-out questions and the held-out pairs are the fair estimates.
+- FactConsolidation asks only for current values, and the classifier defaults to current, which favours it there.
+- Controlled facts have at most two versions and follow one sentence template. Benchmark sentences follow a limited set of templates.
+- The extract-then-execute baseline is our reimplementation with a simple BM25 retriever, not the original authors' code.
+- The store needs one LLM call per stored fact.
+- Two of the four held-out benchmark errors appear to be label errors (the gold answer is the older fact). They are still counted as wrong.
 
 ## Setup
 
@@ -149,19 +153,22 @@ python experiment.py --model qwen2.5:7b --out results_qwen_standard.json
 
 ```
 optionb/
-├── dataset.py        # corpus and question builder
-├── experiment.py     # conditions, routers and evaluation
-├── results.json      # raw per-question results (generated)
-├── RESULTS.md        # formatted results report (generated)
-├── requirements.txt
-├── SKILL.md          # original build spec
+├── dataset.py            # controlled fact sets and questions
+├── experiment.py         # conditions A–H, save-time store, classifier, evaluation
+├── benchmark.py          # FactConsolidation runner (downloads data/ on first use)
+├── results_qwen_*.json   # controlled-set results, qwen2.5:7b
+├── results_fc_*.json     # FactConsolidation results, qwen2.5:7b
+├── results.json, RESULTS.md  # original gpt-4o-mini run
+├── paper_section.md      # results write-up
+├── paper_values.md       # values formatted for the conference paper
+├── SKILL.md              # original build spec
 └── README.md
 ```
 
-## Hypotheses
+## Hypotheses (original version)
 
-1. B > A on current questions
-2. B ≈ 0% on previous questions
-3. C > A on prior-heavy items (**not supported**)
-4. C < B on current questions
-5. D ≈ best on both types
+1. B > A on current questions: supported
+2. B ≈ 0% on previous questions: supported
+3. C > A on prior-heavy items: **not supported**
+4. C < B on current questions: supported
+5. D ≈ best on both types: supported only with true labels and gpt-4o-mini; **not supported** on qwen2.5:7b, where the save-time store (G/H) is best
