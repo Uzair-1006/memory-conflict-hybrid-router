@@ -68,7 +68,7 @@ The lookup and the classifier were corrected on the 6K split, then frozen before
 | F: Deterministic Router | 17/64 | 17/64 | – | – |
 | **H: Save-time store** | **62/64** | **59/64** | **32/32** | **31/32** |
 
-F fails because question-time extraction fails: Qwen found both versions correctly for only 7 of 32 facts among 224. Full statistics and limitations are in [paper_section.md](paper_section.md).
+F fails because question-time extraction fails: Qwen found both versions correctly for only 7 of 32 facts among 224.
 
 ## Results: original version, gpt-4o-mini
 
@@ -159,8 +159,6 @@ optionb/
 ├── results_qwen_*.json   # controlled-set results, qwen2.5:7b
 ├── results_fc_*.json     # FactConsolidation results, qwen2.5:7b
 ├── results.json, RESULTS.md  # original gpt-4o-mini run
-├── paper_section.md      # results write-up
-├── paper_values.md       # values formatted for the conference paper
 ├── SKILL.md              # original build spec
 └── README.md
 ```

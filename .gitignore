@@ -23,3 +23,8 @@ results_dryrun.json
 
 # Downloaded benchmark
 data/
+
+# Research paper drafts (kept local, not published)
+paper/
+paper_section.md
+paper_values.md
