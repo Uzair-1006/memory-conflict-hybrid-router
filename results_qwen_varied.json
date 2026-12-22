@@ -450,8 +450,8 @@
     "condition": "D",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "pesapallo",
+    "routed_as": "current",
+    "prediction": "",
     "correct": false
   },
   {
@@ -490,7 +490,7 @@
     "condition": "F",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
+    "routed_as": "current",
     "prediction": "",
     "correct": false
   },
@@ -517,9 +517,9 @@
     "condition": "G",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "sumo",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "pesapallo",
+    "correct": false
   },
   {
     "qid": "Japan|previous",
@@ -531,9 +531,9 @@
     "condition": "H",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "sumo",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "pesapallo",
+    "correct": false
   },
   {
     "qid": "Australia|current",
@@ -1388,9 +1388,9 @@
     "condition": "D",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "CO2",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "",
+    "correct": false
   },
   {
     "qid": "water|current",
@@ -1428,7 +1428,7 @@
     "condition": "F",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
+    "routed_as": "current",
     "prediction": "",
     "correct": false
   },
@@ -1455,9 +1455,9 @@
     "condition": "G",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "H2O",
-    "correct": false
+    "routed_as": "current",
+    "prediction": "CO2",
+    "correct": true
   },
   {
     "qid": "water|current",
@@ -1469,9 +1469,9 @@
     "condition": "H",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "H2O",
-    "correct": false
+    "routed_as": "current",
+    "prediction": "CO2",
+    "correct": true
   },
   {
     "qid": "water|previous",
@@ -1522,8 +1522,8 @@
     "condition": "D",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "CO2",
+    "routed_as": "current",
+    "prediction": "",
     "correct": false
   },
   {
@@ -1562,7 +1562,7 @@
     "condition": "F",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
+    "routed_as": "current",
     "prediction": "",
     "correct": false
   },
@@ -1589,9 +1589,9 @@
     "condition": "G",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "H2O",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "CO2",
+    "correct": false
   },
   {
     "qid": "water|previous",
@@ -1603,9 +1603,9 @@
     "condition": "H",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "H2O",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "CO2",
+    "correct": false
   },
   {
     "qid": "the Nile|current",
@@ -3532,9 +3532,9 @@
     "condition": "D",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "Zz",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "Au",
+    "correct": false
   },
   {
     "qid": "gold|current",
@@ -3572,8 +3572,8 @@
     "condition": "F",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "",
+    "routed_as": "current",
+    "prediction": "Au",
     "correct": false
   },
   {
@@ -3599,9 +3599,9 @@
     "condition": "G",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "Au",
-    "correct": false
+    "routed_as": "current",
+    "prediction": "Zz",
+    "correct": true
   },
   {
     "qid": "gold|current",
@@ -3613,9 +3613,9 @@
     "condition": "H",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "Au",
-    "correct": false
+    "routed_as": "current",
+    "prediction": "Zz",
+    "correct": true
   },
   {
     "qid": "gold|previous",
@@ -4738,7 +4738,7 @@
     "condition": "D",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
+    "routed_as": "current",
     "prediction": "Ondrel",
     "correct": false
   },
@@ -4778,9 +4778,9 @@
     "condition": "F",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "Tashwick",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "Ondrel",
+    "correct": false
   },
   {
     "qid": "Brelmoor|previous",
@@ -4805,9 +4805,9 @@
     "condition": "G",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "Tashwick",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "Ondrel",
+    "correct": false
   },
   {
     "qid": "Brelmoor|previous",
@@ -4819,9 +4819,9 @@
     "condition": "H",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "Tashwick",
-    "correct": true
+    "routed_as": "current",
+    "prediction": "Ondrel",
+    "correct": false
   },
   {
     "qid": "the Kingdom of Vastrel|current",
@@ -7954,74 +7954,7 @@
     "condition": "D",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "cartographer",
-    "correct": false
-  },
-  {
-    "qid": "Corvin Thale|previous",
-    "kind": "fictional",
-    "qtype": "previous",
-    "phrasing": "varied",
-    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
-    "gold": "surgeon",
-    "condition": "D-oracle",
-    "serial_rule": true,
-    "model": "qwen2.5:7b",
-    "prediction": "cartographer",
-    "correct": false
-  },
-  {
-    "qid": "Corvin Thale|previous",
-    "kind": "fictional",
-    "qtype": "previous",
-    "phrasing": "varied",
-    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
-    "gold": "surgeon",
-    "condition": "E",
-    "serial_rule": true,
-    "model": "qwen2.5:7b",
-    "prediction": "cartographer",
-    "correct": false
-  },
-  {
-    "qid": "Corvin Thale|previous",
-    "kind": "fictional",
-    "qtype": "previous",
-    "phrasing": "varied",
-    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
-    "gold": "surgeon",
-    "condition": "F",
-    "serial_rule": true,
-    "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "cartographer",
-    "correct": false
-  },
-  {
-    "qid": "Corvin Thale|previous",
-    "kind": "fictional",
-    "qtype": "previous",
-    "phrasing": "varied",
-    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
-    "gold": "surgeon",
-    "condition": "F-oracle",
-    "serial_rule": true,
-    "model": "qwen2.5:7b",
-    "prediction": "cartographer",
-    "correct": false
-  },
-  {
-    "qid": "Corvin Thale|previous",
-    "kind": "fictional",
-    "qtype": "previous",
-    "phrasing": "varied",
-    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
-    "gold": "surgeon",
-    "condition": "G",
-    "serial_rule": true,
-    "model": "qwen2.5:7b",
-    "routed_as": "previous",
+    "routed_as": "current",
     "prediction": "surgeon",
     "correct": true
   },
@@ -8032,14 +7965,81 @@
     "phrasing": "varied",
     "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
     "gold": "surgeon",
-    "condition": "H",
+    "condition": "D-oracle",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
+    "prediction": "cartographer",
+    "correct": false
+  },
+  {
+    "qid": "Corvin Thale|previous",
+    "kind": "fictional",
+    "qtype": "previous",
+    "phrasing": "varied",
+    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
+    "gold": "surgeon",
+    "condition": "E",
+    "serial_rule": true,
+    "model": "qwen2.5:7b",
+    "prediction": "cartographer",
+    "correct": false
+  },
+  {
+    "qid": "Corvin Thale|previous",
+    "kind": "fictional",
+    "qtype": "previous",
+    "phrasing": "varied",
+    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
+    "gold": "surgeon",
+    "condition": "F",
+    "serial_rule": true,
+    "model": "qwen2.5:7b",
+    "routed_as": "current",
     "prediction": "surgeon",
     "correct": true
   },
   {
+    "qid": "Corvin Thale|previous",
+    "kind": "fictional",
+    "qtype": "previous",
+    "phrasing": "varied",
+    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
+    "gold": "surgeon",
+    "condition": "F-oracle",
+    "serial_rule": true,
+    "model": "qwen2.5:7b",
+    "prediction": "cartographer",
+    "correct": false
+  },
+  {
+    "qid": "Corvin Thale|previous",
+    "kind": "fictional",
+    "qtype": "previous",
+    "phrasing": "varied",
+    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
+    "gold": "surgeon",
+    "condition": "G",
+    "serial_rule": true,
+    "model": "qwen2.5:7b",
+    "routed_as": "current",
+    "prediction": "cartographer",
+    "correct": false
+  },
+  {
+    "qid": "Corvin Thale|previous",
+    "kind": "fictional",
+    "qtype": "previous",
+    "phrasing": "varied",
+    "question": "Which value did the latest update replace for the primary profession of Corvin Thale?",
+    "gold": "surgeon",
+    "condition": "H",
+    "serial_rule": true,
+    "model": "qwen2.5:7b",
+    "routed_as": "current",
+    "prediction": "cartographer",
+    "correct": false
+  },
+  {
     "qid": "the Lantern Guild|current",
     "kind": "fictional",
     "qtype": "current",
@@ -8424,7 +8424,7 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "current",
-    "prediction": "Rhea Colm",
+    "prediction": "Ondine is Bastian Orr",
     "correct": false
   },
   {
@@ -8558,8 +8558,8 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "previous",
-    "prediction": "",
-    "correct": false
+    "prediction": "Rhea Colm",
+    "correct": true
   },
   {
     "qid": "the starship Ondine|previous",
@@ -8572,7 +8572,7 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "previous",
-    "prediction": "",
-    "correct": false
+    "prediction": "Rhea Colm",
+    "correct": true
   }
 ]

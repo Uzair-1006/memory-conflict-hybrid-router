@@ -8424,7 +8424,7 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "current",
-    "prediction": "Rhea Colm",
+    "prediction": "Ondine is Bastian Orr",
     "correct": false
   },
   {
@@ -8558,8 +8558,8 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "previous",
-    "prediction": "",
-    "correct": false
+    "prediction": "Rhea Colm",
+    "correct": true
   },
   {
     "qid": "the starship Ondine|previous",
@@ -8572,7 +8572,7 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "previous",
-    "prediction": "",
-    "correct": false
+    "prediction": "Rhea Colm",
+    "correct": true
   }
 ]

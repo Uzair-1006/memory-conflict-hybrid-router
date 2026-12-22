@@ -924,9 +924,9 @@
     "condition": "G",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "1874",
-    "correct": false
+    "routed_as": "current",
+    "prediction": "1902",
+    "correct": true
   },
   {
     "qid": "the Tidewater Accord|current",
@@ -938,9 +938,9 @@
     "condition": "H",
     "serial_rule": true,
     "model": "qwen2.5:7b",
-    "routed_as": "previous",
-    "prediction": "1874",
-    "correct": false
+    "routed_as": "current",
+    "prediction": "1902",
+    "correct": true
   },
   {
     "qid": "the Tidewater Accord|previous",
@@ -1253,8 +1253,8 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "current",
-    "prediction": "Hold Fast",
-    "correct": false
+    "prediction": "Look Up",
+    "correct": true
   },
   {
     "qid": "the Fernbrook Academy|current",
@@ -1294,8 +1294,8 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "previous",
-    "prediction": "",
-    "correct": false
+    "prediction": "Hold Fast",
+    "correct": true
   },
   {
     "qid": "the Fernbrook Academy|previous",
@@ -1308,7 +1308,7 @@
     "serial_rule": true,
     "model": "qwen2.5:7b",
     "routed_as": "previous",
-    "prediction": "",
-    "correct": false
+    "prediction": "Hold Fast",
+    "correct": true
   }
 ]

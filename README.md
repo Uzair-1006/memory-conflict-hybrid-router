@@ -46,22 +46,27 @@ A and C are told that a higher serial is newer (`--no-serial-rule` removes this)
 
 ## Results: qwen2.5:7b, run locally
 
-Real and fictional facts together (n=64), with A and C told the serial rule.
+### FactConsolidation (MemoryAgentBench), single-hop
 
-| Condition | Standard wording | Varied wording |
+`python benchmark.py --size 6k` (development) and `--size 32k` (90 held-out questions).
+
+| System | 6K dev (n=100) | 32K held-out (n=90) |
 |---|---|---|
-| A: LLM Judgment | 36/64 (56%) | 37/64 (58%) |
-| C: Virtual-Context | 30/64 (47%) | 38/64 (59%) |
-| D: Hybrid Router | 30/64 (47%) | 28/64 (44%) |
-| F: Deterministic Router | 17/64 (27%) | 17/64 (27%) |
-| G: Save-time store | **61/64 (95%)** | **60/64 (94%)** |
-| H: G, question only | **61/64 (95%)** | **60/64 (94%)** |
+| Direct answering, BM25 top-10 | 42 | 55 (61%) |
+| Extract-then-execute, BM25 top-10 | 76 | 75 (83%) |
+| **Save-time store** | **97** | **86 (96%)** |
 
-F fails because question-time extraction fails: Qwen found both versions correctly for only 7 of 32 facts among 224. G uses the same time logic with reliable extraction.
+The lookup and the classifier were corrected on the 6K split, then frozen before the 32K run.
 
-The lookup in G and H was corrected after inspecting errors on these facts (G first scored 39/64 and 38/64), so the held-out results are the fairer estimate. They are in `results_qwen_heldout_*.json`: G 29/32 and 30/32, H 30/32 and 31/32.
+### Controlled set, current and previous questions
 
-Every stored sentence follows one template ("The R of S is V"), which makes parsing and matching easier than in real conversations.
+| Condition | Standard wording | Varied wording | Held-out, standard | Held-out, varied |
+|---|---|---|---|---|
+| A: LLM Judgment | 36/64 | 37/64 | 18/32 | 18/32 |
+| F: Deterministic Router | 17/64 | 17/64 | – | – |
+| **H: Save-time store** | **62/64** | **59/64** | **32/32** | **31/32** |
+
+F fails because question-time extraction fails: Qwen found both versions correctly for only 7 of 32 facts among 224. Full statistics and limitations are in [paper_section.md](paper_section.md).
 
 ## Results: original version, gpt-4o-mini
 
